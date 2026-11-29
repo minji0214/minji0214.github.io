@@ -1,20 +1,11 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
+import PostPage from "../../components/PostPage.astro";
+import { getPostPaths, type PostPageProps } from "../../i18n/posts";
 
-export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.slug },
-		props: post,
-	}));
+export function getStaticPaths() {
+    return getPostPaths("ko");
 }
-type Props = CollectionEntry<'blog'>;
-
-const post = Astro.props;
-const { Content } = await post.render();
+type Props = PostPageProps;
 ---
 
-<BlogPost {...post.data}>
-	<Content />
-</BlogPost>
+<PostPage {...Astro.props} />

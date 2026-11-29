@@ -1,0 +1,12 @@
+---
+import BlogPost from "../layouts/BlogPost.astro";
+import type { PostPageProps } from "../i18n/posts";
+
+type Props = PostPageProps;
+const { post, alternates } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BlogPost {...post.data} alternates={alternates}>
+	<Content />
+</BlogPost>

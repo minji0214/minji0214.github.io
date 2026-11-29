@@ -2,18 +2,30 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import { localeFromPath, type LanguageUrls } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: string;
-	keywords:string;
+	keywords?: string;
 	noindex?: boolean;
+	locale?: Locale;
+	alternates?: LanguageUrls;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '/blog-placeholder-1.jpg', keywords, noindex = false } = Astro.props;
+const {
+	title,
+	description,
+	image = '/blog-placeholder-1.jpg',
+	keywords = '',
+	noindex = false,
+	locale = localeFromPath(Astro.url.pathname),
+	alternates = {},
+} = Astro.props;
 ---
 
 <!-- Global Metadata -->
@@ -29,6 +41,11 @@ const { title, description, image = '/blog-placeholder-1.jpg', keywords, noindex
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+<link rel="alternate" type="application/rss+xml" title={`${title} RSS`} href={new URL(locale === 'en' ? '/en/rss.xml' : '/rss.xml', Astro.site)} />
+{Object.entries(alternates).map(([language, path]) => (
+	<link rel="alternate" hreflang={language} href={new URL(path, Astro.site)} />
+))}
+{alternates.ko && <link rel="alternate" hreflang="x-default" href={new URL(alternates.ko, Astro.site)} />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -39,6 +56,10 @@ const { title, description, image = '/blog-placeholder-1.jpg', keywords, noindex
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:locale" content={locale === 'en' ? 'en_US' : 'ko_KR'} />
+{Object.keys(alternates).filter((language) => language !== locale).map((language) => (
+	<meta property="og:locale:alternate" content={language === 'en' ? 'en_US' : 'ko_KR'} />
+))}
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

@@ -1,0 +1,48 @@
+---
+import { locales, ui, type Locale } from "../i18n/ui";
+import type { LanguageUrls } from "../i18n/utils";
+
+interface Props {
+	locale: Locale;
+	urls: LanguageUrls;
+}
+
+const { locale, urls } = Astro.props;
+---
+
+<div class="language-switcher" role="group" aria-label={ui[locale].language}>
+	{locales.filter((language) => urls[language]).map((language) => (
+		<a
+			href={urls[language]}
+			hreflang={language}
+			lang={language}
+			aria-current={language === locale ? "page" : undefined}
+		>
+			{language === "ko" ? "한국어" : "English"}
+		</a>
+	))}
+</div>
+
+<style>
+	.language-switcher {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		font-size: 0.85rem;
+	}
+	.language-switcher a {
+		padding: 8px 10px;
+		border-radius: 4px;
+		color: #666;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.language-switcher a[aria-current="page"] {
+		color: #000;
+		font-weight: 600;
+		background: #f5f5f5;
+	}
+	.language-switcher a:hover { color: #000; }
+	.language-switcher a:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+</style>

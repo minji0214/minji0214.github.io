@@ -10,6 +10,11 @@ fetch('http://127.0.0.1:7242/ingest/25c61b5f-513d-4879-955e-4dbd49277375',{metho
 // #endregion
 export default defineConfig({
 	site,
+	i18n: {
+		defaultLocale: "ko",
+		locales: ["ko", "en"],
+		routing: { prefixDefaultLocale: false },
+	},
 	integrations: [
 		mdx(),
 		react(),

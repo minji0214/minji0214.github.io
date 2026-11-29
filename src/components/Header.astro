@@ -1,13 +1,25 @@
 ---
 import { SITE_TITLE } from "../consts";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { localeFromPath, localePath, type LanguageUrls } from "../i18n/utils";
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+	locale?: Locale;
+	languageUrls?: LanguageUrls;
+}
+const { locale = localeFromPath(Astro.url.pathname), languageUrls } = Astro.props;
 ---
 
 <header>
 	<nav>
 		<div class="logo">
-			<a href="/">{SITE_TITLE}</a>
+			<a href={localePath(locale)}>{SITE_TITLE}</a>
 		</div>
 		<div class="social-links">
+			{languageUrls && Object.keys(languageUrls).length > 1 && (
+				<LanguageSwitcher locale={locale} urls={languageUrls} />
+			)}
 			<a
 				href="https://github.com/Minji0214"
 				target="_blank"
@@ -61,6 +73,7 @@ import { SITE_TITLE } from "../consts";
 	.social-links {
 		display: flex;
 		align-items: center;
+		gap: 16px;
 	}
 
 	.social-links a {
