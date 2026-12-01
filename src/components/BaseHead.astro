@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import { localeFromPath, type LanguageUrls } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
+import LanguagePreference from './LanguagePreference.astro';
 
 interface Props {
 	title: string;
@@ -46,6 +47,7 @@ const {
 	<link rel="alternate" hreflang={language} href={new URL(path, Astro.site)} />
 ))}
 {alternates.ko && <link rel="alternate" hreflang="x-default" href={new URL(alternates.ko, Astro.site)} />}
+{Object.keys(alternates).length > 1 && <LanguagePreference urls={alternates} />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

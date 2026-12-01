@@ -1,0 +1,54 @@
+---
+import type { LanguageUrls } from "../i18n/utils";
+
+interface Props { urls: LanguageUrls; }
+const { urls } = Astro.props;
+---
+
+<script is:inline define:vars={{ languageUrls: urls }}>
+	(() => {
+		const storageKey = "mingblog.language";
+		const current = new URL(window.location.href);
+		const requested = current.searchParams.get("lang");
+		const isSupported = (language) => language === "ko" || language === "en";
+		let preferred = isSupported(requested) ? requested : null;
+
+		try {
+			if (preferred) {
+				window.localStorage.setItem(storageKey, preferred);
+			} else {
+				const saved = window.localStorage.getItem(storageKey);
+				if (isSupported(saved)) preferred = saved;
+			}
+		} catch {
+			// Language links still work when browser storage is unavailable.
+		}
+
+		if (!preferred) {
+			// An explicitly English URL takes precedence over browser detection.
+			if (current.pathname === "/en" || current.pathname.startsWith("/en/")) return;
+			const languages = navigator.languages?.length
+				? navigator.languages
+				: [navigator.language || "en"];
+			preferred = languages
+				.map((language) => language.toLowerCase().split("-")[0])
+				.find(isSupported) || "en";
+		}
+
+		const path = languageUrls[preferred];
+		if (path) {
+			const target = new URL(path, current);
+			if (target.origin === current.origin && target.pathname !== current.pathname) {
+				target.search = current.search;
+				target.hash = current.hash;
+				window.location.replace(target.href);
+				return;
+			}
+		}
+
+		if (isSupported(requested)) {
+			current.searchParams.delete("lang");
+			window.history.replaceState(window.history.state, "", current.href);
+		}
+	})();
+</script>

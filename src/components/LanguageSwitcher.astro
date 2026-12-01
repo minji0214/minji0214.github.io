@@ -13,7 +13,7 @@ const { locale, urls } = Astro.props;
 <div class="language-switcher" role="group" aria-label={ui[locale].language}>
 	{locales.filter((language) => urls[language]).map((language) => (
 		<a
-			href={urls[language]}
+			href={`${urls[language]}?lang=${language}`}
 			hreflang={language}
 			lang={language}
 			aria-current={language === locale ? "page" : undefined}
