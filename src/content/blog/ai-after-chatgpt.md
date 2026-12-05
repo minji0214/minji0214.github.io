@@ -1,7 +1,7 @@
 ---
 title: "ChatGPT의 등장 이후 가속화된 AI 시대, 무엇 때문이었을까?"
 description: "트랜스포머 연구에서 대화형 AI까지, ChatGPT 이후 우리의 일하는 방식이 달라진 이유를 살펴보는 시리즈 프롤로그."
-pubDate: "2026-12-05"
+pubDate: "2026-11-28"
 tags: ["AI", "ChatGPT"]
 ---
 

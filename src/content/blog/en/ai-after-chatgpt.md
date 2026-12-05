@@ -1,7 +1,7 @@
 ---
 title: "Why did AI seem to speed up after ChatGPT arrived?"
 description: "A series prologue tracing the path from Transformer research to the follow-up questions that brought AI into everyday work."
-pubDate: "2026-12-05"
+pubDate: "2026-11-28"
 tags: ["AI", "ChatGPT"]
 lang: "en"
 ---
