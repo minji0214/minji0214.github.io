@@ -36,3 +36,13 @@ body {
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+.blog-post-body a.source-link {
+  color: #666;
+  font-size: 0.875em;
+  text-decoration: underline;
+}
+
+.blog-post-body a.source-link + a.source-link {
+  margin-inline-start: 0.4em;
+}
