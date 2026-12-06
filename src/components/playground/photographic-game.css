@@ -1,0 +1,500 @@
+/* The photo supplies the real cabinet. Only its glass and mounted controls are
+   interactive layers; every prize is still a free Matter.js rigid body. */
+.room-game {
+  background: #0e0b0a;
+  min-height: 100svh;
+  padding-top: 34px;
+}
+.room-game .photo-game {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 34px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #211717, #0e0b0a 70%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 35px;
+}
+.photo-cabinet-stage {
+  position: relative;
+  height: min(1080px, calc(100svh - 76px));
+  min-height: 580px;
+  aspect-ratio: 3/4;
+  flex: none;
+  container-type: inline-size;
+}
+.cabinet-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+}
+.photo-glass-window {
+  position: absolute;
+  left: 18.2%;
+  top: 17.2%;
+  width: 63.7%;
+  height: 36.4%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.room-game .photo-game .machine {
+  position: absolute;
+  inset: 0;
+  width: 1000px;
+  height: 700px;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform-origin: 0 0;
+}
+.photo-glass-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 5%,
+    #edd3ae06 20%,
+    transparent 30%,
+    #fff5df04 65%,
+    transparent 70%
+  );
+  box-shadow: inset 0 0 35px #0003;
+}
+.photo-game .physics-machine .prizes {
+  border-radius: 0;
+  overflow: visible;
+}
+.photo-game .physics-machine .prize {
+  filter: drop-shadow(5px 8px 4px #0009);
+}
+.photo-packet {
+  width: 100%;
+  aspect-ratio: 1.08;
+  background-image: url("/playground/prize-packets.png");
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  filter: brightness(0.82) saturate(0.8);
+}
+.photo-packet-web {
+  background-position: 0 0;
+}
+.photo-packet-slides {
+  background-position: 100% 0;
+}
+.photo-packet-game {
+  background-position: 0 100%;
+}
+.photo-packet-auto {
+  background-position: 100% 100%;
+}
+.photo-game .gantry .motor {
+  background:
+    repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px),
+    linear-gradient(
+      90deg,
+      #544b48,
+      #baa99b 22%,
+      #d5c0a9 46%,
+      #8f8077 85%,
+      #443a36
+    );
+  border-color: #9b8776;
+  border-radius: 5px;
+  height: 45px;
+  box-shadow:
+    0 4px 8px #0008,
+    inset 0 1px #f5d6b6;
+}
+.photo-game .gantry .motor:after {
+  content: "•   •";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #443e3b;
+  font-size: 20px;
+  letter-spacing: 16px;
+  padding-left: 16px;
+}
+.photo-game .cable {
+  width: 8px;
+  background: repeating-linear-gradient(
+    #1b1513 0 5px,
+    #736256 6px,
+    #291d18 7px 10px
+  );
+  box-shadow: 2px 0 2px #0007;
+}
+.photo-game .claw svg {
+  filter: drop-shadow(4px 6px 4px #000a);
+}
+.photo-game .machine .rail {
+  top: 15px;
+  height: 12px;
+  background: linear-gradient(
+    #4e433b,
+    #d8c8b0 30%,
+    #9a8776 55%,
+    #f3d7b4 75%,
+    #594b43
+  );
+}
+.photo-game .controls.cabinet-deck {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: none;
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  pointer-events: none;
+  z-index: 55;
+}
+.photo-game .deck-screw,
+.photo-game .deck-instructions,
+.photo-game .deck-label,
+.photo-game .score-caption {
+  display: none;
+}
+.photo-game .joystick-station {
+  position: absolute;
+  left: 35.6%;
+  top: 59.7%;
+  width: 136px;
+  height: 111px;
+  transform: translate(-50%, -73%) scale(0.59);
+  transform-origin: 50% 73%;
+  pointer-events: auto;
+}
+.photo-game .drop-station {
+  position: absolute;
+  left: 59.5%;
+  top: 59.7%;
+  transform: translate(-50%, -50%) scale(0.61);
+  pointer-events: auto;
+}
+.photo-game .button-socket {
+  background: linear-gradient(135deg, #a39281, #ead2b4, #63564d);
+  border-color: #8d7b6b;
+  box-shadow:
+    0 3px 0 #47332e,
+    inset 0 2px #e6d8c5;
+}
+.photo-game .joystick-base {
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    #271f1c 0 22%,
+    #7f7266 25% 40%,
+    #bfa98f 44% 57%,
+    #5d5148 62%,
+    #a68d75 72%
+  );
+  box-shadow:
+    0 3px 0 #453932,
+    0 5px 6px #0008;
+}
+.photo-game .joystick-ball {
+  filter: saturate(0.7) brightness(0.85);
+}
+.photo-game .arcade-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 94px;
+  height: 89px;
+  border-radius: 50%;
+  padding: 0;
+  border: 3px solid #ffc4e5;
+  background: radial-gradient(
+    ellipse at 40% 20%,
+    #fff3fb,
+    #ffb1d8 26%,
+    #f35cae 60%,
+    #b51b6f
+  );
+  box-shadow:
+    0 8px #65183e,
+    inset 0 3px #fff5fb,
+    0 0 25px #f957b575;
+  color: #fff;
+  transform: translateY(-3px);
+  transition:
+    transform 0.07s,
+    box-shadow 0.07s;
+}
+.photo-game .arcade-drop svg {
+  width: 35px;
+  height: 35px;
+  filter: drop-shadow(0 1px 1px #a33370);
+  opacity: 0.8;
+}
+.photo-game .arcade-drop strong {
+  display: none;
+}
+.photo-game .arcade-drop.pressed,
+.photo-game .arcade-drop:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px #65183e,
+    inset 0 3px 5px #a6147044,
+    0 0 35px #ff70c69c;
+}
+.photo-game .arcade-drop:disabled {
+  opacity: 0.65;
+}
+.photo-game .deck-console {
+  position: absolute;
+  left: 73.5%;
+  top: 59.6%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.photo-game .score-bezel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #190d0e;
+  padding: 2px 5px;
+  min-width: 0;
+}
+.photo-game .score-bezel .counter {
+  font: 700 clamp(12px, 3cqw, 23px)/1 monospace;
+  color: #ff284b;
+  text-shadow: 0 0 6px #f5193b;
+  letter-spacing: 1px;
+  padding: 0;
+}
+.photo-game .score-bezel .counter > span {
+  font-size: 7px;
+  color: #9b2e40;
+}
+.photo-game .sound-switch {
+  position: fixed;
+  left: 22px;
+  bottom: 16px;
+  color: #c9aa96;
+  pointer-events: auto;
+}
+.photo-game .photo-help {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 96.5%;
+  text-align: center;
+  font-size: clamp(9px, 1.7cqw, 12px);
+  color: #c8af9e;
+  line-height: 1.7;
+  text-shadow: 0 2px 5px #000;
+}
+.photo-game .collection {
+  position: fixed;
+  top: 110px;
+  right: 24px;
+  width: 105px;
+  z-index: 65;
+  background: #201716ed;
+  border: 1px solid #70574a;
+  box-shadow:
+    inset 0 1px #cda58135,
+    0 5px 18px #0006;
+  border-radius: 5px;
+  padding: 7px;
+}
+.photo-game .collection h3 {
+  font:
+    500 10px "Noto Sans KR",
+    sans-serif;
+  background: transparent;
+  color: #d2b398;
+  box-shadow: none;
+}
+.photo-game .collection button {
+  height: 66px;
+  border-color: #6a4d3c;
+  box-shadow: none;
+  color: #bea18d;
+}
+.photo-game .collection .unknown {
+  color: #5c493e;
+  text-shadow: none;
+  font-size: 25px;
+}
+.photo-game .collection p {
+  font-size: 8px;
+  color: #987b69;
+}
+.photo-about {
+  position: fixed;
+  bottom: 16px;
+  right: 22px;
+  color: #b19888;
+  font-size: 10px;
+  z-index: 65;
+}
+@media (max-width: 750px) {
+  .photo-cabinet-stage {
+    height: auto;
+    min-height: 0;
+    width: min(100vw, 600px);
+    aspect-ratio: 3/4;
+  }
+  .room-game .photo-game {
+    padding-bottom: 115px;
+    min-height: calc(100svh - 34px);
+  }
+  .photo-game .joystick-station {
+    transform: translate(-50%, -73%) scale(0.46);
+  }
+  .photo-game .drop-station {
+    transform: translate(-50%, -50%) scale(0.47);
+  }
+  .photo-game .collection {
+    position: absolute;
+    top: auto;
+    bottom: 36px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 280px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+  }
+  .photo-game .collection h3 {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    font-size: 9px;
+    margin: 0;
+    padding: 5px;
+  }
+  .photo-game .collection button {
+    width: 55px;
+    height: 47px;
+    flex-shrink: 0;
+    border: 0;
+  }
+  .photo-game .collection button > span {
+    font-size: 23px;
+  }
+  .photo-game .collection small {
+    font-size: 7px;
+  }
+  .photo-game .collection p {
+    display: none;
+  }
+  .photo-about {
+    font-size: 8px;
+    bottom: 12px;
+    right: 12px;
+  }
+  .photo-game .sound-switch {
+    left: 12px;
+    bottom: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .photo-game .joystick-station {
+    transform: translate(-50%, -73%) scale(0.38);
+  }
+  .photo-game .drop-station {
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-game .arcade-drop {
+    transition: none;
+  }
+}
+.photo-prize-guide {
+  position: absolute;
+  left: 17.5%;
+  right: 17.5%;
+  top: 12.6%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  z-index: 60;
+  pointer-events: none;
+}
+.photo-prize-guide li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #edddc9;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px #000;
+}
+.photo-prize-guide strong {
+  display: block;
+  font-size: clamp(7px, 1.6cqw, 11px);
+  font-weight: 600;
+}
+.photo-prize-guide small {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(6px, 1.2cqw, 9px);
+  color: #bca894;
+}
+.prize-key {
+  width: 5px;
+  height: 18px;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 5px #0004;
+}
+.prize-key-web {
+  background: #b29aca;
+}
+.prize-key-slides {
+  background: #e0a0b2;
+}
+.prize-key-game {
+  background: #abc154;
+}
+.prize-key-auto {
+  background: #dfa04d;
+}
+.photo-packet {
+  position: relative;
+}
+.packet-name {
+  position: absolute;
+  bottom: 13%;
+  left: 12%;
+  right: 12%;
+  padding: 2px 0 3px;
+  border-radius: 10px;
+  background: #fff4ddda;
+  color: #49323a;
+  font:
+    700 18px/1.15 "Noto Sans KR",
+    sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px #50362a44;
+}

@@ -29,6 +29,9 @@ dependencies:
   gsap:
     specifier: ^3.12.7
     version: 3.14.2
+  matter-js:
+    specifier: 0.20.0
+    version: 0.20.0
   prettier:
     specifier: ^3.3.3
     version: 3.8.1
@@ -46,6 +49,10 @@ dependencies:
     version: 0.34.5
 
 packages:
+
+  /matter-js@0.20.0:
+    resolution: {integrity: sha512-iC9fYR7zVT3HppNnsFsp9XOoQdQN2tUyfaKg4CHLH8bN+j6GT4Gw7IH2rP0tflAebrHFw730RR3DkVSZRX8hwA==}
+    dev: false
 
   /@astrojs/compiler@2.13.1:
     resolution: {integrity: sha512-f3FN83d2G/v32ipNClRKgYv30onQlMZX1vCeZMjPsMMPl1mDpmbl0+N5BYo4S/ofzqJyS5hvwacEo0CCVDn/Qg==}

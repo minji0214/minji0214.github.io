@@ -1,0 +1,436 @@
+.immersive-arcade {
+  min-height: 100svh;
+  background: #090909;
+}
+.arcade-room {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 550px;
+  overflow: hidden;
+  background: #090909;
+  color: #eee9e4;
+  isolation: isolate;
+}
+.room-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 47%;
+  transition:
+    transform 1.35s cubic-bezier(0.52, 0.04, 0.26, 1),
+    filter 1.35s;
+}
+.room-photograph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  display: block;
+}
+.room-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(#0009, transparent 23%, transparent 65%, #000b),
+    radial-gradient(ellipse at 50% 47%, transparent 30%, #0006 100%);
+}
+.room-heading {
+  position: absolute;
+  z-index: 5;
+  left: 5%;
+  right: 5%;
+  top: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition: opacity 0.3s;
+  text-shadow: 0 1px 8px black;
+}
+.room-heading a {
+  color: #e4ddd7;
+  font-weight: 600;
+}
+.room-heading > span {
+  color: #afa49e;
+  font-size: 10px;
+}
+.room-machine {
+  position: absolute;
+  left: 32%;
+  top: 13%;
+  width: 36%;
+  height: 72%;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.room-machine:focus-visible {
+  outline: 1px solid #ecc8b6;
+  outline-offset: 8px;
+  background: #ffe1c408;
+}
+.machine-interaction-cue {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #eee0ce66;
+  background: #170d1270;
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  box-shadow: 0 2px 20px #0008;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: #f7e7d7;
+}
+.machine-interaction-cue > span {
+  font-size: 22px;
+}
+.room-machine:hover .machine-interaction-cue,
+.room-machine:focus-visible .machine-interaction-cue {
+  opacity: 1;
+}
+.room-invitation {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  text-shadow: 0 2px 12px black;
+}
+.room-invitation p {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  margin: 10px 0 7px;
+  color: #e5d9ce;
+}
+.room-invitation > span:last-child {
+  font-size: 10px;
+  color: #9f938c;
+}
+.room-live-light {
+  display: inline-block;
+  height: 4px;
+  width: 4px;
+  background: #efbb98;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ff8a4a;
+}
+.room-footer {
+  position: absolute;
+  z-index: 4;
+  left: 5%;
+  right: 5%;
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: #837771;
+  transition: opacity 0.3s;
+}
+.room-footer a {
+  color: #b2a399;
+}
+.view-approaching .room-camera {
+  transform: scale(2.8) translateY(2%);
+  filter: brightness(1.1);
+}
+.view-approaching .room-heading,
+.view-approaching .room-invitation,
+.view-approaching .room-footer,
+.view-approaching .machine-interaction-cue {
+  opacity: 0;
+}
+.view-approaching .arcade-room {
+  animation: room-fade-out 1.35s both;
+}
+@keyframes room-fade-out {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.room-game {
+  position: relative;
+  background: #fff8fd;
+  animation: game-arrival 0.55s both;
+  padding-top: 34px;
+}
+@keyframes game-arrival {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.return-to-room {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  padding: 0 24px;
+  text-align: left;
+  border: 0;
+  color: #c4b4ac;
+  background: #151110;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  z-index: 80;
+}
+.return-to-room:hover {
+  color: white;
+  background: #30241f;
+}
+@media (max-width: 600px) {
+  .arcade-room {
+    min-height: 580px;
+    background: #0b0b0b;
+  }
+  .room-photograph {
+    inset: auto;
+    top: 50%;
+    left: -47.5%;
+    width: 195%;
+    height: auto;
+    max-width: none;
+    transform: translateY(-50%);
+    object-fit: contain;
+    mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+  }
+  .room-machine {
+    left: 15%;
+    top: 23%;
+    width: 70%;
+    height: 53%;
+  }
+  .room-heading {
+    top: 25px;
+  }
+  .room-heading > span {
+    font-size: 9px;
+  }
+  .room-invitation {
+    bottom: 11%;
+  }
+  .room-invitation p {
+    font-size: 12px;
+  }
+  .room-invitation > span:last-child {
+    font-size: 9px;
+  }
+  .view-approaching .room-camera {
+    transform: scale(2.5);
+  }
+  .machine-interaction-cue {
+    opacity: 0.7;
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-camera,
+  .room-invitation,
+  .machine-interaction-cue {
+    transition: none;
+  }
+  .view-approaching .arcade-room,
+  .room-game {
+    animation: none;
+  }
+}
+/* Carry the room's metal and glass materials into the playable close-up. */
+.room-game,
+.room-game .arcade {
+  background: #191416;
+}
+.room-game .marquee {
+  background: linear-gradient(110deg, #3a2029, #64323e 46%, #311c24);
+  border-color: #9a7175;
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 1px #ebd6c280,
+    0 4px 12px #0008;
+}
+.room-game .marquee h1 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 700;
+  font-size: clamp(19px, 2.8vw, 40px);
+  letter-spacing: 2px;
+  transform: none;
+  text-shadow: 0 0 12px #f2d0af55;
+  color: #f4e2cc;
+}
+.room-game .scallops {
+  display: none;
+}
+.room-game .wordmark,
+.room-game .about {
+  color: #dec8bc;
+}
+.room-game .machine {
+  border-color: #997b7a;
+  background:
+    linear-gradient(
+      115deg,
+      #dcc8bb0c,
+      transparent 32%,
+      #eee3d408 33%,
+      transparent 35%
+    ),
+    radial-gradient(ellipse at 50% 80%, #4c3943, #211e25 80%);
+  box-shadow:
+    inset 3px 0 #e4c5b6,
+    inset -3px 0 #d6b9af,
+    0 0 20px #f6b89220;
+}
+.room-game .intro h2 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 700;
+  color: #f0ded1;
+  font-size: clamp(23px, 2.7vw, 39px);
+}
+.room-game .intro p {
+  color: #ac9696;
+}
+.room-game .handwritten,
+.room-game .little-star {
+  color: #d4a9af;
+}
+.room-game .machine-base {
+  background: linear-gradient(#9f7479, #64303f 30%, #381f29);
+  border-color: #987a77;
+}
+.room-game .floor {
+  background: linear-gradient(transparent, #b9a29c14, #bda7a027);
+  border-color: #b5a49a;
+}
+.room-game .collection {
+  background: linear-gradient(110deg, #4a3438db, #2a2127d9);
+  border-color: #a48c87;
+  box-shadow:
+    inset 0 0 0 1px #d3b7a3,
+    0 5px 14px #0006;
+}
+.room-game .collection h3 {
+  background: linear-gradient(#78545d, #4d2b38);
+  color: #efd5c7;
+  box-shadow: inset 0 1px #dbc0b380;
+}
+.room-game .collection button {
+  border-color: #967e78;
+  box-shadow: 0 1px #c0a08d50;
+  color: #e0cfc3;
+}
+.room-game .collection p {
+  color: #ac9695;
+}
+.room-game .chute {
+  border-color: #b2a19c;
+  background: linear-gradient(110deg, #d8c4b312, transparent);
+  box-shadow:
+    inset 2px 0 #eee0cc66,
+    3px 5px 12px #0004;
+}
+.room-game .physics-machine .cabinet-deck {
+  background:
+    repeating-linear-gradient(0deg, #e9d5bb08 0 1px, transparent 1px 3px),
+    linear-gradient(145deg, #ad9690, #79625f 35%, #a58c80 70%, #584249);
+  border-color: #baa398;
+  border-top-color: #e7ceba;
+  border-radius: 12px 12px 20px 20px;
+  box-shadow:
+    inset 0 1px #f9e3d3,
+    inset 0 -7px #54343e,
+    0 10px #392029,
+    0 13px #957273,
+    0 22px 30px #0008;
+}
+.room-game .deck-label,
+.room-game .deck-instructions,
+.room-game .sound-switch {
+  color: #31232b;
+  text-shadow: 0 1px #e3c7b055;
+}
+.room-game .arcade-footer {
+  color: #a18b88;
+}
+.room-game .arcade-footer a {
+  color: #c4a99f;
+}
+/* One quiet invitation replaces the explanatory entrance UI. */
+.room-invitation {
+  pointer-events: auto;
+}
+.invitation-trigger {
+  border: 0;
+  background: transparent;
+  color: #eddfd1;
+  font:
+    500 clamp(12px, 1.5vw, 16px)/1.7 "Noto Sans KR",
+    sans-serif;
+  letter-spacing: 0.4px;
+  padding: 12px 20px;
+  cursor: pointer;
+  text-shadow: 0 2px 12px #000;
+  animation: portfolio-invitation-pulse 2.6s ease-in-out infinite;
+}
+.invitation-trigger:hover,
+.invitation-trigger:focus-visible {
+  animation: none;
+  color: #fff2e3;
+}
+.view-approaching .invitation-trigger {
+  animation: none;
+  opacity: 0;
+}
+@keyframes portfolio-invitation-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+.room-footer {
+  justify-content: flex-end;
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation-trigger {
+    animation: none;
+    opacity: 1;
+  }
+}
+.room-invitation .room-work-types {
+  font-size: clamp(10px, 1.1vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: #b5a496;
+  margin: 0 0 2px;
+  line-height: 1.7;
+}
