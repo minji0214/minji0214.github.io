@@ -123,3 +123,14 @@ test("a missed prize cannot win merely by bouncing into the chute during a cycle
   assert.ok(events.some((e) => e.type === "miss"));
   world.dispose();
 });
+
+test("five portfolio categories survive physical pile simulation", () => {
+  const world = new ClawWorld(1000, 700, () => {}, 5);
+  advance(world, 4);
+  assert.deepEqual([...new Set(world.bodies.map((body) => body.project))].sort(), [0, 1, 2, 3, 4]);
+  for (const body of world.bodies) {
+    assert.ok(Number.isFinite(body.rigid.position.x));
+    assert.ok(Number.isFinite(body.rigid.position.y));
+  }
+  world.dispose();
+});

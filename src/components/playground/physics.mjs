@@ -3,7 +3,8 @@ const { Engine, Bodies, Body, Composite, Query } = Matter;
 // Matter.js resolves all prize/finger contacts. No target selection, prize
 // attachment, position snapping, artificial grip or success RNG is used.
 export class ClawWorld {
-  constructor(width, height, onEvent = () => {}) {
+  constructor(width, height, onEvent = () => {}, projectCount = 4) {
+    this.projectCount = Math.max(1, Math.floor(projectCount) || 4);
     this.width = width;
     this.height = height;
     this.onEvent = onEvent;
@@ -75,7 +76,7 @@ export class ClawWorld {
       Composite.add(this.engine.world, rigid);
       return {
         id: i,
-        project: i % 4,
+        project: i % this.projectCount,
         r,
         x,
         y,

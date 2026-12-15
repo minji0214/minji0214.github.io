@@ -373,7 +373,7 @@
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    width: 280px;
+    width: min(350px, calc(100vw - 24px));
     display: flex;
     align-items: center;
     gap: 7px;
@@ -389,9 +389,10 @@
     padding: 5px;
   }
   .photo-game .collection button {
-    width: 55px;
+    width: auto;
+    min-width: 0;
     height: 47px;
-    flex-shrink: 0;
+    flex: 1;
     border: 0;
   }
   .photo-game .collection button > span {
@@ -435,7 +436,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   z-index: 60;
   pointer-events: none;
@@ -497,4 +498,28 @@
   text-align: center;
   white-space: nowrap;
   box-shadow: 0 1px 3px #50362a44;
+}
+
+.prize-key-influencer { background: #70d8cc; }
+.photo-packet-influencer { background-image: none; }
+.photo-packet-influencer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/playground/prize-packets.png") 0 0 / 200% 200% no-repeat;
+  filter: hue-rotate(130deg);
+}
+.influencer-preview { margin: 22px 0; text-align: center; }
+.influencer-preview video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  border-radius: 12px;
+  background: #0b0b0e;
+}
+.influencer-preview figcaption { margin-top: 10px; font-size: 12px; color: #877c85; }
+
+.photo-packet-influencer .packet-name {
+  font-size: 12px;
+  letter-spacing: -0.5px;
 }

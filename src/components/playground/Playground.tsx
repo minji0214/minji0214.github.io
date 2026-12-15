@@ -45,6 +45,15 @@ const projects = [
       "관심 주제 수집 → 요약 → 아침 브리핑. 실제 서비스를 연결하기 전, 결과가 어떻게 만들어지는지 보는 데모예요.",
     tag: "자동화 흐름 데모",
   },
+  {
+    id: "influencer",
+    name: "AI 인플루언서",
+    icon: "◎",
+    color: "#70d8cc",
+    title: "Higgsfield로 만든 AI 인플루언서",
+    description: "직접 제작한 AI 인플루언서 영상이에요. 실제 게시한 결과물을 화면 녹화로 담았어요.",
+    tag: "직접 제작한 영상 · Higgsfield",
+  },
 ];
 export default function Playground() {
   const [view, setView] = useState<"room" | "approaching" | "play">("room");
@@ -113,7 +122,7 @@ export default function Playground() {
           </div>
           <div className="room-invitation">
             <p className="room-work-types">
-              AI로 만든 웹사이트 · 발표자료 · 게임 · 자동화
+              AI로 만든 웹사이트 · 발표자료 · 게임 · 자동화 · AI 인플루언서
             </p>
             <button
               className="invitation-trigger"
@@ -191,6 +200,7 @@ function ArcadeGame() {
             setActive(prize.id);
           }
         },
+        projects.length,
       );
       worldRef.current = world;
       setPhase("idle");
@@ -331,6 +341,7 @@ function ArcadeGame() {
                       "AI 활용 슬라이드",
                       "10초 별잡기",
                       "아침 뉴스 브리핑",
+                      "Higgsfield 영상",
                     ][index]
                   }
                 </small>
@@ -395,7 +406,7 @@ function ArcadeGame() {
                     prizeRefs.current[i] = element;
                   }}
                 >
-                  <Packet project={projects[i % 4]} />
+                  <Packet project={projects[i % projects.length]} />
                 </div>
               ))}
             </div>
@@ -463,7 +474,7 @@ function ArcadeGame() {
               <span className="score-caption">COLLECTED</span>
               <span className="counter">
                 {String(collection.length).padStart(2, "0")}
-                <span> / 04</span>
+                <span> / {String(projects.length).padStart(2, "0")}</span>
               </span>
             </div>
           </div>
@@ -762,6 +773,15 @@ function ProjectDialog({
             )}
           </div>
         </>
+      )}
+      {project.id === "influencer" && (
+        <figure className="influencer-preview">
+          <video controls playsInline preload="metadata" aria-label="Higgsfield로 제작한 AI 인플루언서 영상">
+            <source src="/playground/ai-influencer.mp4#t=4" type="video/mp4" />
+            영상을 재생할 수 없는 브라우저예요.
+          </video>
+          <figcaption>AI 생성 인물 · 제작 도구 Higgsfield</figcaption>
+        </figure>
       )}
       {project.id === "auto" && (
         <>
