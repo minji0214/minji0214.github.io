@@ -15,36 +15,9 @@ const projects = [
       "Astro와 React로 만든 인터랙티브 포트폴리오. 집게를 움직여 작품을 뽑고, 나만의 선반에 모아보세요.",
     tag: "지금 보고 있는 웹사이트",
   },
-  {
-    id: "slides",
-    name: "PPT",
-    icon: "◴",
-    color: "#ff83c5",
-    title: "생각을 한 장씩 펼쳐보기",
-    description:
-      "메모에서 발표자료까지, AI와 함께 만드는 과정을 담을 공간이에요. 아래는 슬라이드 체험용 샘플입니다.",
-    tag: "체험용 샘플",
-  },
-  {
-    id: "game",
-    name: "게임",
-    icon: "✚",
-    color: "#a78bfa",
-    title: "10초, 별을 잡아봐!",
-    description:
-      "움직이는 별을 눌러 점수를 모아보세요. 시작 버튼을 누르면 10초 동안 플레이할 수 있어요.",
-    tag: "플레이 가능한 미니 게임",
-  },
-  {
-    id: "auto",
-    name: "자동화",
-    icon: "ϟ",
-    color: "#ffba53",
-    title: "아침에 도착하는 작은 브리핑",
-    description:
-      "관심 주제 수집 → 요약 → 아침 브리핑. 실제 서비스를 연결하기 전, 결과가 어떻게 만들어지는지 보는 데모예요.",
-    tag: "자동화 흐름 데모",
-  },
+
+
+
   {
     id: "influencer",
     name: "AI 인플루언서",
@@ -122,7 +95,7 @@ export default function Playground() {
           </div>
           <div className="room-invitation">
             <p className="room-work-types">
-              AI로 만든 웹사이트 · 발표자료 · 게임 · 자동화 · AI 인플루언서
+              AI로 만든 웹사이트 · AI 인플루언서
             </p>
             <button
               className="invitation-trigger"
@@ -338,9 +311,6 @@ function ArcadeGame() {
                   {
                     [
                       "포트폴리오 사이트",
-                      "AI 활용 슬라이드",
-                      "10초 별잡기",
-                      "아침 뉴스 브리핑",
                       "Higgsfield 영상",
                     ][index]
                   }
@@ -638,22 +608,12 @@ function ProjectDialog({
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [slide, setSlide] = useState(0);
-  const [score, setScore] = useState(0);
-  const [seconds, setSeconds] = useState(0);
-  const [star, setStar] = useState({ x: 50, y: 50 });
-  const [step, setStep] = useState(0);
-  const started = useRef(false);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement;
     dialog.current?.showModal();
     return () => previous?.focus();
   }, []);
-  useEffect(() => {
-    if (!seconds) return;
-    const t = setTimeout(() => setSeconds((s) => s - 1), 1000);
-    return () => clearTimeout(t);
-  }, [seconds]);
+
   return (
     <dialog
       ref={dialog}
@@ -681,92 +641,6 @@ function ProjectDialog({
           <a href="/blog/">민지의 블로그 열기 ↗</a>
         </div>
       )}
-      {project.id === "slides" && (
-        <>
-          <div className="slide-preview">
-            <small>AI와 함께 만드는 일상 — {slide + 1} / 3</small>
-            <h3>
-              {
-                [
-                  "빈 화면에서 시작해도 괜찮아요.",
-                  "하고 싶은 일을 말해보세요.",
-                  "작은 결과물 하나부터.",
-                ][slide]
-              }
-            </h3>
-            <span>
-              {
-                [
-                  "생각 한 줄이 첫 번째 재료가 됩니다.",
-                  "목적과 자료, 원하는 모양을 함께 전달해요.",
-                  "직접 써보고 고치면서 내 것으로 만들어요.",
-                ][slide]
-              }
-            </span>
-          </div>
-          <div className="demo-actions">
-            <button
-              disabled={slide === 0}
-              onClick={() => setSlide((s) => s - 1)}
-            >
-              이전 장
-            </button>
-            <button
-              disabled={slide === 2}
-              onClick={() => setSlide((s) => s + 1)}
-            >
-              다음 장
-            </button>
-          </div>
-        </>
-      )}
-      {project.id === "game" && (
-        <>
-          <div className="game-score">
-            <strong>{score}점</strong>
-            <span>
-              {seconds
-                ? `${seconds}초 남음`
-                : started.current
-                  ? "끝! 다시 도전해볼까요?"
-                  : "준비됐나요?"}
-            </span>
-            <button
-              disabled={seconds > 0}
-              onClick={() => {
-                started.current = true;
-                setScore(0);
-                setSeconds(10);
-              }}
-            >
-              시작
-            </button>
-          </div>
-          <div className="mini-game">
-            {seconds > 0 ? (
-              <button
-                aria-label="별 잡기"
-                style={{ left: `${star.x}%`, top: `${star.y}%` }}
-                onClick={() => {
-                  setScore((s) => s + 1);
-                  setStar({
-                    x: 12 + Math.random() * 76,
-                    y: 15 + Math.random() * 70,
-                  });
-                }}
-              >
-                ★
-              </button>
-            ) : (
-              <span>
-                {started.current
-                  ? `별 ${score}개를 잡았어요!`
-                  : "시작을 누르고 별을 잡아보세요 ✦"}
-              </span>
-            )}
-          </div>
-        </>
-      )}
       {project.id === "influencer" && (
         <figure className="influencer-preview">
           <video controls playsInline preload="metadata" aria-label="Higgsfield로 제작한 AI 인플루언서 영상">
@@ -775,38 +649,6 @@ function ProjectDialog({
           </video>
           <figcaption>AI 생성 인물 · 제작 도구 Higgsfield</figcaption>
         </figure>
-      )}
-      {project.id === "auto" && (
-        <>
-          <div className="automation-steps">
-            {["관심 소식 수집", "핵심 내용 요약", "브리핑 완성"].map(
-              (label, i) => (
-                <span className={step > i ? "done" : ""} key={label}>
-                  {step > i ? "✓" : "○"} {label}
-                </span>
-              ),
-            )}
-          </div>
-          {step === 3 ? (
-            <div className="briefing">
-              <small>브리핑 예시 · 실제 최신 뉴스가 아닙니다</small>
-              <h3>좋은 아침이에요, 민지님 ☀</h3>
-              <p>오늘의 관심 주제: AI와 웹 디자인</p>
-              <ul>
-                <li>직접 조작하는 인터페이스에서 발견하는 재미</li>
-                <li>반복 작업을 작은 단계로 나누는 방법</li>
-                <li>이번 주에 만들어볼 작은 실험 하나</li>
-              </ul>
-            </div>
-          ) : (
-            <button
-              className="demo-run"
-              onClick={() => setStep((s) => Math.min(3, s + 1))}
-            >
-              {step === 0 ? "데모 시작하기" : "다음 단계 실행하기"}
-            </button>
-          )}
-        </>
       )}
       <button className="back-to-machine" onClick={onClose}>
         다른 작품도 뽑아보기 ↗
