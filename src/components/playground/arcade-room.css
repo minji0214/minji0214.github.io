@@ -391,19 +391,18 @@
 }
 .invitation-trigger {
   pointer-events: auto;
-  border: 1px solid #ffffff65;
-  border-radius: 16px;
-  background: #100c0bea;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #ffffff;
   font:
-    700 clamp(20px, 3vw, 32px)/1.5 "Noto Sans KR",
+    600 clamp(20px, 2.5vw, 30px)/1.5 "Noto Sans KR",
     sans-serif;
-  letter-spacing: 0;
-  padding: 18px 28px;
+  letter-spacing: -0.4px;
+  padding: 16px;
   max-width: calc(100vw - 32px);
   cursor: pointer;
-  text-shadow: 0 2px 4px #000;
-  animation: portfolio-invitation-pulse 2.6s ease-in-out infinite;
+  text-shadow: 0 2px 4px #000, 0 0 16px #000, 0 0 32px #000;
 }
 .invitation-trigger:hover,
 .invitation-trigger:focus-visible {
@@ -421,7 +420,7 @@
   }
   50% {
     opacity: 1;
-    box-shadow: 0 0 28px #ffd9ae55;
+
   }
 }
 .room-footer {
