@@ -610,17 +610,23 @@ function ProjectDialog({
   return (
     <dialog
       ref={dialog}
-      className="project-dialog"
+      className="project-dialog portfolio-viewer"
       onCancel={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       aria-labelledby="project-title"
     >
-      <button className="close" onClick={onClose} aria-label="작품 닫기">
-        ×
-      </button>
-      <h2 id="project-title">{project.title}</h2>
+      <header className="portfolio-viewer-header">
+        <div>
+          <h2 id="project-title">{project.title}</h2>
+          <span className="portfolio-tools">{project.tag}</span>
+        </div>
+        <button className="close" onClick={onClose} aria-label="작품 닫기">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+        </button>
+      </header>
+      <div className="portfolio-viewer-stage">
       {project.image && (
         <img className="portfolio-result-image" src={project.image} alt={`${project.title} 실제 제작 화면`} />
       )}
@@ -633,10 +639,11 @@ function ProjectDialog({
           <figcaption>AI 생성 인물 · 제작 도구 Higgsfield</figcaption>
         </figure>
       )}
-      <span className="project-tag">{project.tag}</span>
-      <button className="back-to-machine" onClick={onClose}>
-        다른 작품도 뽑아보기 ↗
-      </button>
+      </div>
+      <footer className="portfolio-viewer-footer">
+        <span>직접 만든 결과물</span>
+        <button className="back-to-machine" onClick={onClose}>다른 작품 보기</button>
+      </footer>
     </dialog>
   );
 }

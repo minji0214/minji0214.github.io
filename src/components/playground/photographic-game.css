@@ -541,3 +541,81 @@
   border-radius: 10px;
 }
 .project-dialog:has(.portfolio-result-image) { width: min(1100px, calc(100vw - 32px)); }
+
+/* A dark display frame carries the cabinet's metal-and-glass atmosphere. */
+.project-dialog.portfolio-viewer {
+  width: min(1180px, calc(100vw - 32px));
+  max-height: 92svh;
+  padding: 0;
+  border: 1px solid #65564b;
+  border-radius: 12px;
+  background: #181513;
+  color: #f8f1e9;
+  box-shadow: 0 28px 120px #000b;
+}
+.portfolio-viewer::backdrop {
+  background: #080605d9;
+  backdrop-filter: blur(16px);
+}
+.portfolio-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #fff2;
+}
+.portfolio-viewer .portfolio-viewer-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.portfolio-tools { color: #c8baac; font-size: 14px; line-height: 1.5; }
+.portfolio-viewer .close {
+  position: static;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  color: #f8f1e9;
+  background: #ffffff08;
+  cursor: pointer;
+}
+.portfolio-viewer .close:hover { background: #ffffff20; }
+.portfolio-viewer button:focus-visible { outline: 2px solid #edc199; outline-offset: 4px; }
+.portfolio-viewer-stage { padding: 16px; background: #0b0908; }
+.portfolio-viewer .portfolio-result-image {
+  margin: 0 auto;
+  max-height: 65svh;
+  border-radius: 3px;
+}
+.portfolio-viewer .influencer-preview { margin: 0; }
+.portfolio-viewer .influencer-preview video { max-height: 65svh; border-radius: 3px; }
+.portfolio-viewer .influencer-preview figcaption { color: #c8baac; font-size: 13px; }
+.portfolio-viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  border-top: 1px solid #fff2;
+  color: #c8baac;
+  font-size: 14px;
+}
+.portfolio-viewer .back-to-machine {
+  margin: 0;
+  padding: 8px 0 8px 12px;
+  color: #f8f1e9;
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .portfolio-viewer-header { padding: 18px; gap: 12px; }
+  .portfolio-viewer-stage { padding: 8px; }
+  .portfolio-viewer-footer { padding: 12px 18px; }
+}
