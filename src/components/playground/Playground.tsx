@@ -94,16 +94,13 @@ export default function Playground() {
             ></button>
           </div>
           <div className="room-invitation">
-            <p className="room-work-types">
-              AI로 만든 웹사이트 · AI 인플루언서
-            </p>
             <button
               className="invitation-trigger"
               id="room-invitation"
               onClick={enter}
               disabled={view !== "room"}
             >
-              궁금한 포트폴리오를 뽑아보세요
+              클릭해서 포트폴리오 보기
             </button>
           </div>
           <footer className="room-footer">
