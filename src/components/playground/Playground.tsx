@@ -491,27 +491,20 @@ function ArcadeGame() {
               : "집게가 움직이고 있어요."}
         </div>
       </div>
-      <aside className="collection">
-        <h3>✦ 뽑은 작품 ✦</h3>
+      <aside className="collection" aria-label="작품 바로 보기">
+        <h3>작품 바로 보기</h3>
         {projects.map((p) => (
           <button
             key={p.id}
-            disabled={!collection.includes(p.id)}
             onClick={() => setActive(p.id)}
-            aria-label={`${p.name}${collection.includes(p.id) ? " 다시 보기" : " 아직 뽑지 않음"}`}
+            aria-label={`${p.name} 보기${collection.includes(p.id) ? " · 뽑기 성공" : ""}`}
             className={collection.includes(p.id) ? "collected" : ""}
           >
-            {collection.includes(p.id) ? (
-              <>
-                <span style={{ color: p.color }}>{p.icon}</span>
-                <small>{p.name}</small>
-              </>
-            ) : (
-              <span className="unknown">?</span>
-            )}
+            <span style={{ color: p.color }}>{p.icon}</span>
+            <small>{p.name}</small>
           </button>
         ))}
-        <p>눌러서 다시 보기</p>
+        <p>뽑지 않아도 볼 수 있어요</p>
       </aside>
 
       <p role="status" className="sr-only">
