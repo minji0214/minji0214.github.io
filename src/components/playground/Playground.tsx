@@ -100,7 +100,7 @@ export default function Playground() {
               onClick={enter}
               disabled={view !== "room"}
             >
-              클릭해서 포트폴리오 보기
+              클릭하여 포트폴리오 보기
             </button>
           </div>
           <footer className="room-footer">
