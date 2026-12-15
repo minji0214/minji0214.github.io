@@ -436,7 +436,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   z-index: 60;
   pointer-events: none;
@@ -523,3 +523,21 @@
   font-size: 12px;
   letter-spacing: -0.5px;
 }
+
+.photo-packet-office { background-position: 0 100%; }
+.photo-packet-assistant { background-position: 100% 100%; }
+.prize-key-office { background: #a78bfa; }
+.prize-key-assistant { background: #ffba53; }
+.photo-prize-guide strong { overflow-wrap: anywhere; }
+.photo-packet-office .packet-name,
+.photo-packet-assistant .packet-name { font-size: 14px; }
+.portfolio-result-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+.project-dialog:has(.portfolio-result-image) { width: min(1100px, calc(100vw - 32px)); }

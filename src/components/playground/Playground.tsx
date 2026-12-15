@@ -6,26 +6,29 @@ import { ClawWorld } from "./physics.mjs";
 
 const projects = [
   {
-    id: "web",
-    name: "웹사이트",
-    icon: "▤",
-    color: "#b9ec38",
-    title: "이 화면도 하나의 작품이에요",
-    description:
-      "Astro와 React로 만든 인터랙티브 포트폴리오. 집게를 움직여 작품을 뽑고, 나만의 선반에 모아보세요.",
-    tag: "지금 보고 있는 웹사이트",
+    id: "web", name: "웹사이트", packetName: "웹사이트", icon: "▤", color: "#b9ec38",
+    title: "인형뽑기 포트폴리오", tag: "Astro · React · Matter.js",
+    preview: "인터랙티브 웹사이트", image: "/playground/arcade-room.png",
   },
-
-
-
   {
-    id: "influencer",
-    name: "AI 인플루언서",
-    icon: "◎",
-    color: "#70d8cc",
-    title: "Higgsfield로 만든 AI 인플루언서",
-    description: "직접 제작한 AI 인플루언서 영상이에요. 실제 게시한 결과물을 화면 녹화로 담았어요.",
-    tag: "직접 제작한 영상 · Higgsfield",
+    id: "influencer", name: "AI 인플루언서", packetName: "AI 인플루언서", icon: "◎", color: "#70d8cc",
+    title: "AI 인플루언서", tag: "Higgsfield",
+    preview: "Higgsfield 영상", image: null,
+  },
+  {
+    id: "office", name: "AI 에이전트 사무실", packetName: "AI 사무실", icon: "▦", color: "#a78bfa",
+    title: "AI 에이전트 사무실", tag: "직접 만든 작업 공간",
+    preview: "에이전트 작업 공간", image: "/playground/agent-office.webp",
+  },
+  {
+    id: "assistant", name: "AI 비서 · 디스코드", packetName: "AI 비서", icon: "ϟ", color: "#ffba53",
+    title: "나만의 AI 비서 · 디스코드 연동", tag: "Hermes · OpenClaw · Discord",
+    preview: "나만의 AI 비서", image: "/playground/ai-assistant.webp",
+  },
+  {
+    id: "slides", name: "AI로 PPT 만들기", packetName: "AI PPT", icon: "◴", color: "#ff83c5",
+    title: "AI로 PPT 만들기", tag: "Gamma",
+    preview: "직접 만든 발표자료", image: "/playground/ai-slides.webp",
   },
 ];
 export default function Playground() {
@@ -299,19 +302,12 @@ function ArcadeGame() {
           decoding="async"
         />
         <ul className="photo-prize-guide" aria-label="뽑아서 볼 수 있는 작품">
-          {projects.map((item, index) => (
+          {projects.map((item) => (
             <li key={item.id}>
               <span className={`prize-key prize-key-${item.id}`} />
               <span>
-                <strong>{item.name === "PPT" ? "발표자료" : item.name}</strong>
-                <small>
-                  {
-                    [
-                      "포트폴리오 사이트",
-                      "Higgsfield 영상",
-                    ][index]
-                  }
-                </small>
+                <strong>{item.name}</strong>
+                <small>{item.preview}</small>
               </span>
             </li>
           ))}
@@ -591,7 +587,7 @@ function Packet({ project }: { project: (typeof projects)[number] }) {
       aria-label={project.name}
     >
       <span className="packet-name">
-        {project.name === "PPT" ? "발표자료" : project.name}
+        {project.packetName}
       </span>
     </div>
   );
@@ -624,19 +620,9 @@ function ProjectDialog({
       <button className="close" onClick={onClose} aria-label="작품 닫기">
         ×
       </button>
-      <span className="project-tag">{project.tag}</span>
       <h2 id="project-title">{project.title}</h2>
-      <p>{project.description}</p>
-      {project.id === "web" && (
-        <div className="web-preview">
-          <span>minji’s little corner of the internet</span>
-          <strong>
-            만들고, 실험하고,
-            <br />
-            기록합니다.
-          </strong>
-          <a href="/blog/">민지의 블로그 열기 ↗</a>
-        </div>
+      {project.image && (
+        <img className="portfolio-result-image" src={project.image} alt={`${project.title} 실제 제작 화면`} />
       )}
       {project.id === "influencer" && (
         <figure className="influencer-preview">
@@ -647,6 +633,7 @@ function ProjectDialog({
           <figcaption>AI 생성 인물 · 제작 도구 Higgsfield</figcaption>
         </figure>
       )}
+      <span className="project-tag">{project.tag}</span>
       <button className="back-to-machine" onClick={onClose}>
         다른 작품도 뽑아보기 ↗
       </button>
