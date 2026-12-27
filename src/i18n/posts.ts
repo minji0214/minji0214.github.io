@@ -9,9 +9,9 @@ export interface PostPageProps {
 
 export async function getPostPaths(locale: Locale) {
 	const posts = await getCollection("blog");
-	const available = new Set(posts.map((post) => `${post.data.lang}:${postSlug(post.slug)}`));
+	const available = new Set(posts.map((post) => `${post.data.lang}:${postSlug(post.id)}`));
 	return posts.filter((post) => post.data.lang === locale).map((post) => {
-		const slug = postSlug(post.slug);
+		const slug = postSlug(post.id);
 		const alternates: LanguageUrls = Object.fromEntries(
 			locales
 				.filter((language) => available.has(`${language}:${slug}`))
