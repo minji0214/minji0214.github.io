@@ -13,6 +13,6 @@ export async function createFeed(locale: Locale, site: URL) {
 		customData: `<language>${locale}</language>`,
 		items: posts
 			.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-			.map((post) => ({ ...post.data, link: postPath(locale, post.slug) })),
+			.map((post) => ({ ...post.data, link: postPath(locale, post.id) })),
 	});
 }

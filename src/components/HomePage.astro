@@ -112,7 +112,7 @@ const posts = (await getCollection("blog", ({ data }) => data.lang === locale))
 								posts.map((post) => (
 									<li class="recent-post-item">
 										<a
-											href={postPath(locale, post.slug)}
+											href={postPath(locale, post.id)}
 											class="recent-post-item__link"
 										>
 											<span class="recent-post-item__date">

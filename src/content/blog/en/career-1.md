@@ -1,7 +1,6 @@
 ---
 title: "If You Need the Courage to Change Careers: How I Went from Banker to Developer"
-description: "How I went from banker to developer.
-This post encourages you to change careers."
+description: "How I went from banker to developer. This post encourages you to change careers."
 pubDate: "2026-01-31"
 tags: ["culture"]
 lang: "en"

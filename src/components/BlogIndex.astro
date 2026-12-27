@@ -62,7 +62,7 @@ const allTags = Array.from(
 									class="blog-post-item"
 									data-tags={post.data.tags?.join(",") || ""}
 								>
-									<a href={postPath(locale, post.slug)} class="blog-post-link">
+									<a href={postPath(locale, post.id)} class="blog-post-link">
 										<span class="blog-post-date">
 											{formatDate(post.data.pubDate, locale)}
 										</span>
